@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario - Ferremas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>FERREMAS</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="dashboard">
+                    <i>📊</i> Dashboard
+                </li>
+                <li class="nav-item" data-target="productos">
+                    <i>📦</i> Productos
+                </li>
+                <li class="nav-item" data-target="categorias">
+                    <i>📑</i> Categorías
+                </li>
+                <li class="nav-item" data-target="proveedores">
+                    <i>🚚</i> Proveedores
+                </li>
+                <li class="nav-item" data-target="clientes">
+                    <i>👥</i> Clientes
+                </li>
+                <li class="nav-item" data-target="compras">
+                    <i>🛒</i> Compras
+                </li>
+                <li class="nav-item" data-target="ventas">
+                    <i>💰</i> Ventas
+                </li>
+                <li class="nav-item" data-target="usuarios">
+                    <i>👤</i> Usuarios
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <span id="user-name">Administrador</span>
+                    <button class="btn btn-danger" id="btn-logout">Cerrar Sesión</button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Content -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Total Productos</div>
+                            <div class="card-icon" style="background-color: var(--secondary);">📦</div>
+                        </div>
+                        <div class="card-value" id="total-productos">0</div>
+                        <div class="card-footer">En inventario</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Stock Bajo</div>
+                            <div class="card-icon" style="background-color: var(--warning);">⚠️</div>
+                        </div>
+                        <div class="card-value" id="stock-bajo">0</div>
+                        <div class="card-footer">Productos con stock crítico</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Ventas Hoy</div>
+                            <div class="card-icon" style="background-color: var(--success);">💰</div>
+                        </div>
+                        <div class="card-value" id="ventas-hoy">0</div>
+                        <div class="card-footer">Transacciones del día</div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Valor Inventario</div>
+                            <div class="card-icon" style="background-color: var(--primary);">💵</div>
+                        </div>
+                        <div class="card-value" id="valor-inventario">$0</div>
+                        <div class="card-footer">Valor total del stock</div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Productos con Stock Bajo</div>
+                    </div>
+                    <table id="tabla-stock-bajo">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock Actual</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Productos Content -->
+            <div id="productos" class="tab-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Lista de Productos</div>
+                        <button class="btn btn-primary" id="btn-agregar-producto">Agregar Producto</button>
+                    </div>
+                    <table id="tabla-productos">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Proveedor</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Categorías Content -->
+            <div id="categorias" class="tab-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Categorías</div>
+                        <button class="btn btn-primary" id="btn-agregar-categoria">Agregar Categoría</button>
+                    </div>
+                    <table id="tabla-categorias">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los datos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Otras secciones seguirían el mismo patrón -->
+            
+        </div>
+    </div>
+    
+    <!-- Modal para agregar/editar producto -->
+    <div class="modal" id="modal-producto">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-producto-titulo">Agregar Producto</div>
+                <span class="close">&times;</span>
+            </div>
+            <form id="form-producto">
+                <div class="form-group">
+                    <label for="nombre-producto">Nombre</label>
+                    <input type="text" id="nombre-producto" required>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion-producto">Descripción</label>
+                    <textarea id="descripcion-producto" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="precio-producto">Precio</label>
+                        <input type="number" id="precio-producto" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock-producto">Stock</label>
+                        <input type="number" id="stock-producto" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categoria-producto">Categoría</label>
+                        <select id="categoria-producto" required>
+                            <option value="">Seleccionar categoría</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="proveedor-producto">Proveedor</label>
+                        <select id="proveedor-producto" required>
+                            <option value="">Seleccionar proveedor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="text-align: right; margin-top: 20px;">
+                    <button type="button" class="btn btn-danger" id="btn-cancelar-producto">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="modal-login">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <div class="modal-title">Iniciar Sesión - Ferremas</div>
+            </div>
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="clave">Contraseña</label>
+                    <input type="password" id="clave" required>
+                </div>
+                <div class="form-group" style="text-align: right; margin-top: 20px;">
+                    <button type="submit" class="btn btn-success">Ingresar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
